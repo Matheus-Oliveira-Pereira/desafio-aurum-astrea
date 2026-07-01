@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* --- Museo Sans ---
+   Fonte comercial: coloque os arquivos em frontend/public/fonts/
+   (MuseoSans-300 / -500 / -700 em .woff2). Enquanto ausentes,
+   cai no fallback abaixo sem quebrar o build. */
+@font-face {
+  font-family: "Museo Sans";
+  src: url("/fonts/MuseoSans-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Museo Sans";
+  src: url("/fonts/MuseoSans-500.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Museo Sans";
+  src: url("/fonts/MuseoSans-700.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Define Museo Sans como fonte padrão (utilitário font-sans do Tailwind) */
+@theme {
+  --font-sans: "Museo Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+}
+
+/* Utilitário customizado (Tailwind v4 CSS-first, equivalente ao config) */
+@utility modal-ia-border-gradient-astrea {
+  background:
+  linear-gradient(#F1F2FF, #F1F2FF) padding-box,
+  conic-gradient(
+    from -0.11deg at 50.05% 50%,
+    #edecfa 0deg,
+    #b4afe9 90deg,
+    #5e4ece 180deg,
+    #b4afe9 270deg,
+    #edecfa 360deg
+  ) border-box;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+
+@utility button-ia-border-gradient-astrea {
+  position: relative;
+  border-radius: 8px;
+  z-index: 0;                    /* cria stacking context */
+
+  /* glow gradiente desfocado, atrás de tudo */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -0.5px;                 /* o quanto o glow vaza pra fora */
+    border-radius: 8px;         /* border-radius + |inset| */
+    background: linear-gradient(
+      270deg,
+      #DAF3FF -3.02%,
+      #228BE6 19.98%,
+      #228BE6 51.98%,
+      #5E4ECE 75.97%,
+      #5E4ECE 96.97%
+    );
+    filter: blur(3px);           /* suavidade do glow */
+    z-index: -2;                 /* mais atrás */
+  }
+
+  /* miolo lavanda + borda branca, cobrindo o centro do glow */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    border: 2px solid white;     /* borda branca nítida */
+    z-index: -1;                 /* na frente do glow, atrás do conteúdo */
+  }
+}
+
+/* Estado aberto do botão IA: miolo roxo */
+@utility button-ia-active {
+  &::after {
+    background: #5E4ECE;
+  }
+}
+
+/* Borda gradiente + miolo roxo apenas no hover (base: botão QUERO SABER MAIS) */
+@utility button-ia-hover-gradient {
+  position: relative;
+  z-index: 0;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+  }
+
+  /* glow gradiente desfocado */
+  &::before {
+    inset: -0.5px;
+    background: linear-gradient(
+      270deg,
+      #DAF3FF -3.02%,
+      #228BE6 19.98%,
+      #228BE6 51.98%,
+      #5E4ECE 75.97%,
+      #5E4ECE 96.97%
+    );
+    filter: blur(3px);
+    z-index: -2;
+  }
+
+  /* miolo roxo + borda branca */
+  &::after {
+    inset: 0;
+    border: 2px solid white;
+    background: #5E4ECE;
+    z-index: -1;
+  }
+
+  &:hover::before,
+  &:hover::after {
+    opacity: 1;
+  }
+}
